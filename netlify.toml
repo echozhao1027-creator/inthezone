@@ -1,0 +1,22 @@
+# Netlify 配置文件
+[build]
+  # 这是一个静态网站，无需构建命令
+  publish = "."
+
+# 处理单页应用路由（如果需要）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 设置正确的 MIME 类型
+[[headers]]
+  for = "/*.fbx"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+
+[[headers]]
+  for = "/*.exr"
+  [headers.values]
+    Content-Type = "image/x-exr"
+
